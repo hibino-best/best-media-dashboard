@@ -1,13 +1,14 @@
 // 操作マニュアル（webapp/manuals/*.md）を Firestore manuals/<key> に入れる（2026-11-05 ユーザー指定）
 // 画面（GET /api/manuals/:key）は「最終更新」の日付が新しいほうを表示するので、デプロイしなくても反映される。
-// 使い方：node scripts/push_manuals.js writer director   （引数なし＝4つ全部）
+// 使い方：node scripts/push_manuals.js writer director   （引数なし＝全部。一覧は webapp/manuals/index.json。2026-12-25 ユーザー指定：すべてのタブにマニュアル）
 // gcloud のログイン（gcloud auth print-access-token）を使う。切れていたらエラーで止まる
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
-const KEYS = ['writer', 'director', 'contractor', 'staff', 'outline'];
-const G = path.join(process.env.LOCALAPPDATA, 'Google', 'Cloud SDK', 'google-cloud-sdk', 'bin', 'gcloud.cmd');
+const KEYS = require('../webapp/manuals/index.json').manuals.map(m => m.key);
+const G = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Google', 'Cloud SDK', 'google-cloud-sdk', 'bin', 'gcloud.cmd') : 'gcloud';   /* PC 以外（クラウド）では PATH の gcloud */
 const BASE = 'https://firestore.googleapis.com/v1/projects/bestmedia-510909/databases/(default)/documents';
 (async () => {
   const keys = process.argv.slice(2).filter(k => KEYS.includes(k));
+  const bad = process.argv.slice(2).filter(k => !KEYS.includes(k)); if (bad.length) { console.error('index.json にないキー：' + bad.join(' ')); if (!keys.length) process.exit(4); }   /* 全部はずれたときに全件を送らない */
   const list = keys.length ? keys : KEYS;
   let tok;
   try { tok = execSync('"' + G + '" auth print-access-token', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }

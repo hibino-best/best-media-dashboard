@@ -1,0 +1,347 @@
+{
+  "note": "操作マニュアルの一覧（2026-12-25 ユーザー指定：すべてのタブにマニュアル）。key＝manuals/<key>.md、view＝画面のID（app.js の RENDER）。サーバー・push_manuals.js・月次見直しがこの一覧を使う",
+  "manuals": [
+    {
+      "key": "summary",
+      "view": "summary",
+      "dash": "メディア数値",
+      "title": "サマリ"
+    },
+    {
+      "key": "monthly",
+      "view": "monthly",
+      "dash": "メディア数値",
+      "title": "月次"
+    },
+    {
+      "key": "daily",
+      "view": "daily",
+      "dash": "メディア数値",
+      "title": "日次"
+    },
+    {
+      "key": "yoy",
+      "view": "yoy",
+      "dash": "メディア数値",
+      "title": "前年比"
+    },
+    {
+      "key": "mom",
+      "view": "mom",
+      "dash": "メディア数値",
+      "title": "前月比"
+    },
+    {
+      "key": "range",
+      "view": "range",
+      "dash": "メディア数値",
+      "title": "期間比較"
+    },
+    {
+      "key": "area",
+      "view": "area",
+      "dash": "メディア数値",
+      "title": "エリア"
+    },
+    {
+      "key": "sim",
+      "view": "sim",
+      "dash": "メディア数値",
+      "title": "シミュレーション"
+    },
+    {
+      "key": "simcmp",
+      "view": "simcmp",
+      "dash": "メディア数値",
+      "title": "シミュレーション比較"
+    },
+    {
+      "key": "am-status",
+      "view": "am-status",
+      "dash": "コンテンツ作成",
+      "title": "制作状況"
+    },
+    {
+      "key": "director",
+      "view": "am-progress",
+      "dash": "コンテンツ作成",
+      "title": "コンテンツ進行管理"
+    },
+    {
+      "key": "am-press",
+      "view": "am-press",
+      "dash": "コンテンツ作成",
+      "title": "プレスリリース進行管理"
+    },
+    {
+      "key": "writer",
+      "view": "am-monthly",
+      "dash": "コンテンツ作成",
+      "title": "月次進行管理"
+    },
+    {
+      "key": "am-concept",
+      "view": "am-concept",
+      "dash": "コンテンツ作成",
+      "title": "コンセプト・競合"
+    },
+    {
+      "key": "kw",
+      "view": "kw",
+      "dash": "コンテンツ作成",
+      "title": "KW追従"
+    },
+    {
+      "key": "am-links",
+      "view": "am-links",
+      "dash": "コンテンツ作成",
+      "title": "内部リンク構造"
+    },
+    {
+      "key": "am-settings",
+      "view": "am-settings",
+      "dash": "コンテンツ作成",
+      "title": "カテゴリ・タグ・ブロック"
+    },
+    {
+      "key": "outline",
+      "view": "outline",
+      "dash": "コンテンツ作成",
+      "title": "構成シート（競合調査を含む）"
+    },
+    {
+      "key": "rw-active",
+      "view": "rw-active",
+      "dash": "報酬管理",
+      "title": "報酬管理一覧"
+    },
+    {
+      "key": "rw-mine",
+      "view": "rw-mine",
+      "dash": "報酬管理",
+      "title": "担当者一覧"
+    },
+    {
+      "key": "rw-preview",
+      "view": "rw-preview",
+      "dash": "報酬管理",
+      "title": "操作画面確認"
+    },
+    {
+      "key": "contractor",
+      "view": "rw-me",
+      "dash": "報酬管理",
+      "title": "報酬"
+    },
+    {
+      "key": "rw-batch",
+      "view": "rw-batch",
+      "dash": "報酬管理",
+      "title": "請求の取りまとめ"
+    },
+    {
+      "key": "rw-finance",
+      "view": "rw-finance",
+      "dash": "報酬管理",
+      "title": "経理部確認"
+    },
+    {
+      "key": "rw-check",
+      "view": "rw-check",
+      "dash": "報酬管理",
+      "title": "報酬額の確認"
+    },
+    {
+      "key": "ex-list",
+      "view": "ex-list",
+      "dash": "支出情報",
+      "title": "支出一覧"
+    },
+    {
+      "key": "ex-staff",
+      "view": "ex-staff",
+      "dash": "支出情報",
+      "title": "BEST人件費"
+    },
+    {
+      "key": "ex-site",
+      "view": "ex-site",
+      "dash": "支出情報",
+      "title": "サイト制作・修正費"
+    },
+    {
+      "key": "ex-outsource",
+      "view": "ex-outsource",
+      "dash": "支出情報",
+      "title": "業務委託費"
+    },
+    {
+      "key": "ex-press",
+      "view": "ex-press",
+      "dash": "支出情報",
+      "title": "プレスリリース費"
+    },
+    {
+      "key": "ex-tool",
+      "view": "ex-tool",
+      "dash": "支出情報",
+      "title": "ツール利用費"
+    },
+    {
+      "key": "rv-monthly",
+      "view": "rv-monthly",
+      "dash": "収益情報",
+      "title": "月次"
+    },
+    {
+      "key": "rv-range",
+      "view": "rv-range",
+      "dash": "収益情報",
+      "title": "期間比較"
+    },
+    {
+      "key": "rv-kintone",
+      "view": "rv-kintone",
+      "dash": "収益情報",
+      "title": "kintone"
+    },
+    {
+      "key": "rv-moshimo",
+      "view": "rv-moshimo",
+      "dash": "収益情報",
+      "title": "もしもアフィリエイト"
+    },
+    {
+      "key": "staff",
+      "view": "wk-month",
+      "dash": "目標・工数",
+      "title": "目標・稼働工数設定"
+    },
+    {
+      "key": "wk-articles",
+      "view": "wk-articles",
+      "dash": "目標・工数",
+      "title": "記事作成進捗"
+    },
+    {
+      "key": "wk-metrics",
+      "view": "wk-metrics",
+      "dash": "目標・工数",
+      "title": "担当メディア数値進捗"
+    },
+    {
+      "key": "mygoals",
+      "view": "mygoals",
+      "dash": "（右上の自分の名前）",
+      "title": "マイページ"
+    },
+    {
+      "key": "ai-sim",
+      "view": "ai-sim",
+      "dash": "AIツール",
+      "title": "AI MEDIAシミュレーション"
+    },
+    {
+      "key": "ai-errcheck",
+      "view": "ai-errcheck",
+      "dash": "AIツール",
+      "title": "AIエラーチェッカー"
+    },
+    {
+      "key": "admin-users",
+      "view": "users",
+      "dash": "管理",
+      "title": "ユーザー管理"
+    },
+    {
+      "key": "admin-roles",
+      "view": "roles",
+      "dash": "管理",
+      "title": "権限管理"
+    },
+    {
+      "key": "admin-media",
+      "view": "media",
+      "dash": "管理",
+      "title": "メディア管理"
+    },
+    {
+      "key": "admin-targets",
+      "view": "targets",
+      "dash": "管理",
+      "title": "記事目標設定"
+    },
+    {
+      "key": "admin-people",
+      "view": "people",
+      "dash": "管理",
+      "title": "担当者の紐づけ"
+    },
+    {
+      "key": "admin-contracts",
+      "view": "contracts",
+      "dash": "管理",
+      "title": "契約管理"
+    },
+    {
+      "key": "admin-subs",
+      "view": "subs",
+      "dash": "管理",
+      "title": "支出管理"
+    },
+    {
+      "key": "admin-tasks",
+      "view": "tasks",
+      "dash": "管理",
+      "title": "タスク通知"
+    },
+    {
+      "key": "admin-staff",
+      "view": "staff",
+      "dash": "管理",
+      "title": "BEST社員管理"
+    },
+    {
+      "key": "admin-resta",
+      "view": "resta",
+      "dash": "管理",
+      "title": "REsta社員管理"
+    },
+    {
+      "key": "admin-unitassign",
+      "view": "unitassign",
+      "dash": "管理",
+      "title": "メディア担当管理"
+    },
+    {
+      "key": "admin-aiaccess",
+      "view": "aiaccess",
+      "dash": "管理",
+      "title": "AIからのアクセス"
+    },
+    {
+      "key": "admin-api",
+      "view": "api",
+      "dash": "管理",
+      "title": "API・連携設定"
+    },
+    {
+      "key": "admin-system",
+      "view": "system",
+      "dash": "管理",
+      "title": "システム構造"
+    },
+    {
+      "key": "admin-jobs",
+      "view": "jobs",
+      "dash": "管理",
+      "title": "収集ジョブ"
+    },
+    {
+      "key": "admin-logs",
+      "view": "logs",
+      "dash": "管理",
+      "title": "アクセスログ"
+    }
+  ]
+}

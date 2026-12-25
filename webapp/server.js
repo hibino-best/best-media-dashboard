@@ -775,7 +775,7 @@ const adminApi = express.Router();
 // 「差異ありでOK」：その人のその月はスプレッドシートの金額を使う（進行管理は直さない）（2026-10-31 ユーザー指定）
 /* 操作マニュアル（2026-11-05 ユーザー指定）：writer（ライター・月次進行管理）・director（ディレクション担当・コンテンツ進行管理）・contractor（業務委託・報酬）・staff（BEST社員・目標・稼働工数設定）。
    元は webapp/manuals/<key>.md。毎月初のタスクスケジューラー（claude -p）が更新したものは Firestore manuals/<key> に入り、「最終更新」の日付が新しいほうを返す。ログインしている人なら読める（操作の説明だけ） */
-const MANUAL_KEYS = ['writer', 'director', 'contractor', 'staff', 'outline'];   /* outline＝構成シート（2026-11-13 ユーザー指定） */
+const MANUAL_KEYS = (() => { try { return require('./manuals/index.json').manuals.map(m => m.key); } catch (e) { console.error('manuals/index.json を読めません', e.message); return ['writer', 'director', 'contractor', 'staff', 'outline']; } })();   /* 一覧は manuals/index.json。すべてのタブにマニュアル（2026-12-25 ユーザー指定）。outline＝構成シート（2026-11-13 ユーザー指定） */
 api.get('/manuals/:key', async (req, res, next) => {
   try {
     const k = req.params.key; if (!MANUAL_KEYS.includes(k)) return res.status(404).json({ error: 'マニュアルがありません' });

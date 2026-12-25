@@ -4944,6 +4944,29 @@ const dateJp = s => s ? s.replace(/-/g, '/') : '—';
 const ageOf = b => { if (!b) return ''; const t = todayJst(); let a = Number(t.slice(0, 4)) - Number(b.slice(0, 4)); if (t.slice(5) < b.slice(5)) a--; return a + '歳'; };
 /* 操作マニュアル（2026-11-05 ユーザー指定）：画面の右上のボタン → GET /api/manuals/:key（Markdown）を表示。毎月初にタスクスケジューラーの claude -p が機能の変更を見て更新する */
 const manualBtn = key => '<button class="btn sm manual-btn" type="button" data-manual="' + key + '" title="この画面の操作マニュアル">📖 マニュアル</button> ';
+/* すべてのタブにマニュアルのボタン（2026-12-25 ユーザー指定）：ボタンを置いていない画面は、最初の見出しの右に自動で足す。key は webapp/manuals/index.json と同じ */
+const MANUAL_OF_VIEW = { 'am-progress': 'director', 'am-monthly': 'writer', 'rw-me': 'contractor', 'wk-month': 'staff', outline: 'outline', users: 'admin-users', roles: 'admin-roles', media: 'admin-media', targets: 'admin-targets', people: 'admin-people', contracts: 'admin-contracts', subs: 'admin-subs', tasks: 'admin-tasks', staff: 'admin-staff', resta: 'admin-resta', unitassign: 'admin-unitassign', aiaccess: 'admin-aiaccess', api: 'admin-api', system: 'admin-system', jobs: 'admin-jobs', logs: 'admin-logs' };
+const MANUAL_VIEWS = ['summary', 'monthly', 'daily', 'yoy', 'mom', 'range', 'area', 'sim', 'simcmp', 'am-status', 'am-press', 'am-concept', 'kw', 'am-links', 'am-settings', 'rw-active', 'rw-mine', 'rw-preview', 'rw-batch', 'rw-finance', 'rw-check', 'ex-list', 'ex-staff', 'ex-site', 'ex-outsource', 'ex-press', 'ex-tool', 'rv-monthly', 'rv-range', 'rv-kintone', 'rv-moshimo', 'wk-articles', 'wk-metrics', 'mygoals', 'ai-sim', 'ai-errcheck'];
+const manualKeyOf = v => MANUAL_OF_VIEW[v] || (MANUAL_VIEWS.includes(v) ? v : '');
+function addManualBtn() {
+  const c = document.getElementById('content'); if (!c || typeof state === 'undefined') return;
+  const k = manualKeyOf(state.view); if (!k) return;
+  const bar = c.querySelector('.manual-bar');
+  /* 画面が自分でボタンを置いた（または見出しに足し済み）なら、仮の帯は消す（読み込み後にボタンが2つにならないように） */
+  if ([...c.querySelectorAll('[data-manual]')].some(x => !x.closest('.manual-bar'))) { if (bar) bar.remove(); return; }
+  const head = c.querySelector('.panel-head');
+  if (head) {
+    if (bar) bar.remove();
+    let srcs = head.querySelector('.srcs'); if (!srcs) { srcs = document.createElement('div'); srcs.className = 'srcs'; head.appendChild(srcs); }
+    srcs.insertAdjacentHTML('afterbegin', manualBtn(k));
+    return;
+  }
+  if (bar) return;
+  /* 見出し（panel-head）がまだない・ない画面は、上に右寄せの帯を置く（見出しが出たらそちらへ移す） */
+  const nb = document.createElement('div'); nb.className = 'row manual-bar'; nb.style.justifyContent = 'flex-end'; nb.innerHTML = manualBtn(k);
+  const after = [...c.children].filter(x => x.classList.contains('fb-bar') || x.classList.contains('admin-tabs')).pop();
+  if (after) after.insertAdjacentElement('afterend', nb); else c.prepend(nb);
+}
 function mdToHtml(md) {
   const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
   const L = String(md || '').replace(/\r/g, '').split('\n'), out = []; let i = 0;
@@ -6622,6 +6645,7 @@ function addTopScrolls() {
   });
 }
 function fitScrollTables() {
+  addManualBtn();   /* すべてのタブにマニュアル（2026-12-25 ユーザー指定） */
   addTopScrolls();
   document.querySelectorAll('#content .table-wrap.am-scroll').forEach(w => { const top = w.getBoundingClientRect().top + window.scrollY, h = top < innerHeight - 320 ? innerHeight - top - 16 : innerHeight - 80; w.style.maxHeight = Math.max(320, Math.round(h)) + 'px'; });
 }

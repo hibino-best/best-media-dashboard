@@ -1,8 +1,15 @@
 {
-  "version": "1.579",
-  "updated": "2026-11-16",
+  "version": "1.580",
+  "updated": "2026-12-25",
   "note": "WEBアプリを更新するたびに、このファイル（version・updated・changelog と、変わった仕組み）も更新する",
   "changelog": [
+    {
+      "ver": "1.580",
+      "date": "2026-12-25",
+      "items": [
+        "全タブに操作マニュアルとボタンを追加"
+      ]
+    },
     { "ver": "1.579", "date": "2026-11-16", "items": ["内部リンク構造の画面を追加（毎日自動読み込み）"] },
     { "ver": "1.578", "date": "2026-11-16", "items": ["競合サイトのKW重複率・グラフ・KW比較タブを追加"] },
     { "ver": "1.577", "date": "2026-11-16", "items": ["コンセプトの入力欄・タブごとの色・ガイドライン確認を調整"] },
@@ -3939,8 +3946,8 @@
       "name": "操作マニュアルの見直し",
       "tool": "タスクスケジューラー＋claude -p（日比野さんのPC）",
       "where": "scripts/manual_update.ps1（指示は scripts/manual_update_prompt.md）",
-      "what": "前回からの変更の記録を見て、ライター・ディレクション担当・業務委託・BEST社員向けのマニュアルのうち関係するものだけ直し、Firestore manuals に入れる（変更がなければ何もしない）",
-      "fail": "結果は scripts/logs に残る。gcloud のログインが切れていると反映できない",
+      "what": "前回からの変更の記録を見て、全タブのマニュアル（一覧は webapp/manuals/index.json）のうち関係するものだけ直す・新しいタブは作る → 別の Claude（確認係）がコードと突き合わせて確認 → 修正係が直す → Firestore manuals に入れる（変更がなければ何もしない）。登録は scripts/manual_update_setup.ps1",
+      "fail": "結果は scripts/logs（manual_update_*.log、確認係の指摘は manual_review.md）に残る。gcloud のログインが切れていると反映できない",
       "edit": "scripts"
     },
     {
